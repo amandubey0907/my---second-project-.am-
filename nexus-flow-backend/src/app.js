@@ -118,7 +118,7 @@ function getGitMetadata() {
       commitCount,
       latestCommit: `${latestCommitHash} ${latestCommitMsg}`,
       commits,
-      repository: 'https://github.com/amandubey0907/My-first-site-'
+      repository: 'https://github.com/amandubey0907/my---second-project-.am-'
     };
   } catch (err) {
     return {
@@ -169,7 +169,7 @@ function getGitMetadata() {
           branch: 'nexus-flow-db'
         }
       ],
-      repository: 'https://github.com/amandubey0907/My-first-site-'
+      repository: 'https://github.com/amandubey0907/my---second-project-.am-'
     };
   }
 }
