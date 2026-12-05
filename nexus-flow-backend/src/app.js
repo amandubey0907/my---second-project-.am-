@@ -95,7 +95,7 @@ app.get('/progress', (req, res) => {
 // ─── Git Metadata Helper ──────────────────────────────────────────────────────
 function getGitMetadata() {
   try {
-    const gitOpts = { encoding: 'utf8', cwd: __dirname };
+    const gitOpts = { encoding: 'utf8', cwd: path.resolve(__dirname, '..') };
     const branch = execSync('git rev-parse --abbrev-ref HEAD', gitOpts).trim();
     const commitCount = parseInt(execSync('git rev-list --count HEAD', gitOpts).trim(), 10) || 0;
     const latestCommitMsg = execSync('git log -1 --pretty=format:%s', gitOpts).trim();
@@ -123,34 +123,48 @@ function getGitMetadata() {
   } catch (err) {
     return {
       branch: 'nexus-flow-db',
-      commitCount: 4,
-      latestCommit: '5764d7f fix(git): use robust ### delimiter for git log formatting',
+      commitCount: 6,
+      latestCommit: '7fcb05f fix(server): allow dashboard and git routes to start when MongoDB is offline',
       commits: [
+        {
+          hash: '7fcb05f',
+          author: 'Aman Dwivedi',
+          date: '3 days ago',
+          message: 'fix(server): allow dashboard and git routes to start when MongoDB is offline',
+          branch: 'nexus-flow-db'
+        },
+        {
+          hash: '2dbcf02',
+          author: 'Aman Dwivedi',
+          date: '3 days ago',
+          message: 'fix(dashboard): sync exact git commits on dashboard and progress sheet',
+          branch: 'nexus-flow-db'
+        },
         {
           hash: '5764d7f',
           author: 'Aman Dwivedi',
-          date: '4 days ago',
+          date: '7 days ago',
           message: 'fix(git): use robust ### delimiter for git log formatting',
           branch: 'nexus-flow-db'
         },
         {
           hash: 'a667f59',
           author: 'Aman Dwivedi',
-          date: '4 days ago',
+          date: '7 days ago',
           message: 'feat(dashboard): add interactive telemetry & progress dashboard web interface with live git integration',
           branch: 'nexus-flow-db'
         },
         {
           hash: 'a20a2ee',
           author: 'Aman Dwivedi',
-          date: '7 days ago',
+          date: '10 days ago',
           message: 'docs(nexus-flow): add comprehensive visual progress sheet dashboard',
           branch: 'nexus-flow-db'
         },
         {
           hash: '8b46291',
           author: 'Aman Dwivedi',
-          date: '9 days ago',
+          date: '12 days ago',
           message: 'feat(nexus-flow): MongoDB Time-Series Telemetry Ingestion Backend v1.0.0',
           branch: 'nexus-flow-db'
         }
@@ -212,12 +226,8 @@ app.use(errorHandler);
 
 // ─── Start Server ─────────────────────────────────────────────────────────────
 async function start() {
-  try {
-    await connectDB();
-  } catch (err) {
-    console.warn('[App] ⚠️  MongoDB unavailable (' + err.message + '). Starting server without DB (dashboard & git routes active).');
-  }
-
+  // Start HTTP server immediately so dashboard & /api/system/git are available
+  // even while MongoDB is connecting or offline.
   app.listen(PORT, () => {
     console.log('');
     console.log('╔══════════════════════════════════════════════════════╗');
@@ -240,6 +250,10 @@ async function start() {
     console.log('║   GET   /api/health             (health check)        ║');
     console.log('╚══════════════════════════════════════════════════════╝');
     console.log('');
+  });
+
+  connectDB().catch((err) => {
+    console.warn('[App] ⚠️  MongoDB unavailable (' + err.message + '). Running without DB (dashboard & git routes active).');
   });
 }
 

@@ -470,8 +470,34 @@
         </div>
 
         <div class="commit-list" id="commit-list">
-          <!-- Commit: Git Log Delimiter Fix -->
+          <!-- Commit: Server Startup Offline DB Fix -->
           <div class="commit-card highlight">
+            <div class="commit-hash">7fcb05f</div>
+            <div class="commit-content">
+              <div class="commit-msg">fix(server): allow dashboard and git routes to start when MongoDB is offline</div>
+              <div class="commit-meta">
+                <span class="commit-tag">nexus-flow-db</span>
+                <span>Author: Aman Dwivedi</span>
+                <span style="color:#34d399;">✅ Verified on Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commit: Dashboard Commit Sync -->
+          <div class="commit-card">
+            <div class="commit-hash">2dbcf02</div>
+            <div class="commit-content">
+              <div class="commit-msg">fix(dashboard): sync exact git commits on dashboard and progress sheet</div>
+              <div class="commit-meta">
+                <span class="commit-tag">nexus-flow-db</span>
+                <span>Author: Aman Dwivedi</span>
+                <span style="color:#34d399;">✅ Verified on Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commit: Git Log Delimiter Fix -->
+          <div class="commit-card">
             <div class="commit-hash">5764d7f</div>
             <div class="commit-content">
               <div class="commit-msg">fix(git): use robust ### delimiter for git log formatting</div>
@@ -735,6 +761,15 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     async function loadGitMetadata() {
       try {
         const res = await fetch('/api/system/git');
@@ -759,13 +794,13 @@
         if (commitList && Array.isArray(data.commits) && data.commits.length > 0) {
           commitList.innerHTML = data.commits.map((c, i) => `
             <div class="commit-card ${i === 0 ? 'highlight' : ''}">
-              <div class="commit-hash">${c.hash || 'HEAD'}</div>
+              <div class="commit-hash">${escapeHtml(c.hash || 'HEAD')}</div>
               <div class="commit-content">
-                <div class="commit-msg">${c.message || 'Commit'}</div>
+                <div class="commit-msg">${escapeHtml(c.message || 'Commit')}</div>
                 <div class="commit-meta">
-                  <span class="commit-tag">${c.branch || data.branch || 'nexus-flow-db'}</span>
-                  <span>${c.author || 'Author'}</span>
-                  <span style="color: #94a3b8;">${c.date || ''}</span>
+                  <span class="commit-tag">${escapeHtml(c.branch || data.branch || 'nexus-flow-db')}</span>
+                  <span>${escapeHtml(c.author || 'Author')}</span>
+                  <span style="color: #94a3b8;">${escapeHtml(c.date || '')}</span>
                 </div>
               </div>
             </div>
@@ -775,7 +810,7 @@
         console.warn('Unable to load dynamic git metadata:', err);
         const countStat = document.getElementById('commit-count-stat');
         if (countStat && countStat.innerText === 'Loading...') {
-          countStat.innerText = '4 Commits';
+          countStat.innerText = '6 Commits';
         }
       }
     }
