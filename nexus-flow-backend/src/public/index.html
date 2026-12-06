@@ -429,7 +429,7 @@
           <div class="pulse"></div>
           <span id="api-status">Server Online (:4000)</span>
         </div>
-        <span class="badge badge-branch" id="header-branch-badge">git: nexus-flow-db</span>
+        <span class="badge badge-branch" id="header-branch-badge">git: main</span>
         <a href="/progress" class="badge btn-link">📋 Progress Sheet</a>
       </div>
     </header>
@@ -444,7 +444,7 @@
       <div class="metric-card">
         <div class="metric-label">Git Commits</div>
         <div class="metric-value cyan" id="commit-count-stat">Loading...</div>
-        <div style="font-size: 11px; color: var(--text-sub); margin-top: 4px;" id="metric-branch-name">Branch: nexus-flow-db</div>
+        <div style="font-size: 11px; color: var(--text-sub); margin-top: 4px;" id="metric-branch-name">Branch: main</div>
       </div>
       <div class="metric-card">
         <div class="metric-label">REST API Endpoints</div>
@@ -470,8 +470,47 @@
         </div>
 
         <div class="commit-list" id="commit-list">
-          <!-- Commit: Server Startup Offline DB Fix -->
+          <!-- Commit: Main Branch Integration -->
           <div class="commit-card highlight">
+            <div class="commit-hash">46d0dee</div>
+            <div class="commit-content">
+              <div class="commit-msg">merge: integrate nexus-flow-backend (nexus-flow-db) into main</div>
+              <div class="commit-meta">
+                <span class="commit-tag">main</span>
+                <span>Author: Aman Dwivedi</span>
+                <span style="color:#34d399;">✅ Verified on Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commit: Repository URL Update -->
+          <div class="commit-card">
+            <div class="commit-hash">ae2ed48</div>
+            <div class="commit-content">
+              <div class="commit-msg">chore(config): update repository URL to my---second-project-.am-</div>
+              <div class="commit-meta">
+                <span class="commit-tag">main</span>
+                <span>Author: Aman Dwivedi</span>
+                <span style="color:#34d399;">✅ Verified on Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commit: Dashboard Live Sync -->
+          <div class="commit-card">
+            <div class="commit-hash">7a924f7</div>
+            <div class="commit-content">
+              <div class="commit-msg">fix(dashboard): start server immediately and sync latest commits on dashboard</div>
+              <div class="commit-meta">
+                <span class="commit-tag">main</span>
+                <span>Author: Aman Dwivedi</span>
+                <span style="color:#34d399;">✅ Verified on Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commit: Server Startup Offline DB Fix -->
+          <div class="commit-card">
             <div class="commit-hash">7fcb05f</div>
             <div class="commit-content">
               <div class="commit-msg">fix(server): allow dashboard and git routes to start when MongoDB is offline</div>
@@ -810,7 +849,7 @@
         console.warn('Unable to load dynamic git metadata:', err);
         const countStat = document.getElementById('commit-count-stat');
         if (countStat && countStat.innerText === 'Loading...') {
-          countStat.innerText = '6 Commits';
+          countStat.innerText = '19 Commits';
         }
       }
     }

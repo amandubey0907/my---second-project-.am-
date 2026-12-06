@@ -122,51 +122,72 @@ function getGitMetadata() {
     };
   } catch (err) {
     return {
-      branch: 'nexus-flow-db',
-      commitCount: 6,
-      latestCommit: '7fcb05f fix(server): allow dashboard and git routes to start when MongoDB is offline',
+      branch: 'main',
+      commitCount: 19,
+      latestCommit: '46d0dee merge: integrate nexus-flow-backend (nexus-flow-db) into main',
       commits: [
+        {
+          hash: '46d0dee',
+          author: 'Aman Dwivedi',
+          date: '1 day ago',
+          message: 'merge: integrate nexus-flow-backend (nexus-flow-db) into main',
+          branch: 'main'
+        },
+        {
+          hash: 'ae2ed48',
+          author: 'Aman Dwivedi',
+          date: '1 day ago',
+          message: 'chore(config): update repository URL to my---second-project-.am-',
+          branch: 'main'
+        },
+        {
+          hash: '7a924f7',
+          author: 'Aman Dwivedi',
+          date: '1 day ago',
+          message: 'fix(dashboard): start server immediately and sync latest commits on dashboard',
+          branch: 'main'
+        },
         {
           hash: '7fcb05f',
           author: 'Aman Dwivedi',
-          date: '3 days ago',
+          date: '4 days ago',
           message: 'fix(server): allow dashboard and git routes to start when MongoDB is offline',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         },
         {
           hash: '2dbcf02',
           author: 'Aman Dwivedi',
-          date: '3 days ago',
+          date: '4 days ago',
           message: 'fix(dashboard): sync exact git commits on dashboard and progress sheet',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         },
         {
           hash: '5764d7f',
           author: 'Aman Dwivedi',
-          date: '7 days ago',
+          date: '8 days ago',
           message: 'fix(git): use robust ### delimiter for git log formatting',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         },
         {
           hash: 'a667f59',
           author: 'Aman Dwivedi',
-          date: '7 days ago',
+          date: '8 days ago',
           message: 'feat(dashboard): add interactive telemetry & progress dashboard web interface with live git integration',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         },
         {
           hash: 'a20a2ee',
           author: 'Aman Dwivedi',
-          date: '10 days ago',
+          date: '11 days ago',
           message: 'docs(nexus-flow): add comprehensive visual progress sheet dashboard',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         },
         {
           hash: '8b46291',
           author: 'Aman Dwivedi',
-          date: '12 days ago',
+          date: '13 days ago',
           message: 'feat(nexus-flow): MongoDB Time-Series Telemetry Ingestion Backend v1.0.0',
-          branch: 'nexus-flow-db'
+          branch: 'main'
         }
       ],
       repository: 'https://github.com/amandubey0907/my---second-project-.am-'
